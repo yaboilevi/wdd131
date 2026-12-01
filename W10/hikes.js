@@ -85,18 +85,19 @@ function search() {
   });
 
   function compareHikes(a, b) {
-    if (a.difficulty < b.difficulty) {
-      return -1;
-    } else if (a.difficulty > b.difficulty) {
-      return 1;
-    }
-    return 0;
+    return parseFloat(a.distance) - parseFloat(b.distance);
   }
 
   let sortedHikes = filteredHikes.sort(compareHikes);
 
   // clear out any previous content
   hikeContainer.innerHTML = "";
+
+  if (sortedHikes.length === 0) {
+    hikeContainer.innerHTML = `<p class="no-results">No hikes found for "${hikeQuery}".</p>`;
+    return;
+  }
+
   // output onto screen
   sortedHikes.forEach(function (hike) {
     renderHike(hike);
@@ -118,7 +119,6 @@ function handleEnter(event) {
 }
 
 let randomNum = Math.floor(Math.random() * hikes.length);
-console.log(randomNum);
 
 function tagTemplate(tags) {
   return tags.map((tag) => `<button>${tag}</button>`).join(" ");
@@ -160,6 +160,7 @@ function renderHike(hike) {
 }
 
 function init() {
+  hikeContainer.innerHTML = "";
   renderHike(hikes[randomNum]);
 }
 
