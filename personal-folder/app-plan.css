@@ -1,0 +1,29 @@
+.Title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  columns: 4;
+}
+
+.Armor {
+  color: blue;
+  border: 1px solid;
+}
+
+.Anvil {
+  color: green;
+}
+
+.Weapons {
+  color: violet;
+  border: 1px solid;
+}
+
+.Upgrades {
+  color: red;
+}
