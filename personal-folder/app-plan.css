@@ -180,7 +180,7 @@ nav a:hover {
   border-right: 1px solid;
 }
 
-Notification Center .Title {
+.Title {
   display: flex;
   justify-content: center;
   align-items: center;
