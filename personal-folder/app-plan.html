@@ -9,29 +9,32 @@
   </head>
   <body>
     <h1 class="Title">MC Clicker</h1>
+    <p>Iron: <span id="iron">0</span></p>
+
     <div class="labels">
-      <h1 class="Armor">
-        Armor
-        <div>
-          <h3>helm</h3>
-          <h3>chest</h3>
-          <h3>leg</h3>
-          <h3>foot</h3>
-        </div>
-      </h1>
-      <h1 class="Anvil">Anvil</h1>
+      <section class="Armor panel">
+        <h2>Armor</h2>
+        <ul id="armor-list"></ul>
+      </section>
 
-      <h1 class="Weapons">
-        Weapons
-        <div>
-          <h3>Sword</h3>
-          <h3>Pickaxe</h3>
-          <h3>Hoe</h3>
-          <h3>Shovel</h3>
-        </div>
-      </h1>
+      <button id="anvil" type="button">
+        <img src="anvil.jpg" alt="Anvil" class="anvil-img" />
+      </button>
 
-      <h1 class="Upgrades">Upgrades</h1>
+      <section class="Weapons panel">
+        <h2>Weapons</h2>
+        <ul id="weapons-list"></ul>
+      </section>
+
+      <section class="Upgrades panel">
+        <h2>Upgrades</h2>
+        <ul id="upgrades-list"></ul>
+      </section>
     </div>
+
+    <section class="Owned panel">
+      <h2>Owned</h2>
+      <ul id="owned-list"></ul>
+    </section>
   </body>
 </html>
