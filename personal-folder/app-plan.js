@@ -149,29 +149,29 @@ const ownedList = document.getElementById("owned-list");
 function updateOwnedList() {
   ownedList.innerHTML = "";
 
-  for (const item of armorItems) {
-    if (item.owned > 0) {
+  armorItems
+    .filter((item) => item.owned > 0)
+    .forEach((item) => {
       const li = document.createElement("li");
       li.textContent = `${item.name} - ${item.owned}`;
       ownedList.appendChild(li);
-    }
-  }
+    });
 
-  for (const item of weaponItems) {
-    if (item.owned > 0) {
+  weaponItems
+    .filter((item) => item.owned > 0)
+    .forEach((item) => {
       const li = document.createElement("li");
       li.textContent = `${item.name} - ${item.owned}`;
       ownedList.appendChild(li);
-    }
-  }
+    });
 
-  for (const item of upgradeItems) {
-    if (item.bought) {
+  upgradeItems
+    .filter((item) => item.bought)
+    .forEach((item) => {
       const li = document.createElement("li");
       li.textContent = item.name;
       ownedList.appendChild(li);
-    }
-  }
+    });
 }
 
 updateOwnedList();
