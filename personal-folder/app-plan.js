@@ -25,16 +25,30 @@ const upgradeItems = [
   { name: "Sharpness I", cost: 1000, bought: false },
 ];
 
-
+//show how much iron they got plus per second once I figure out how to do that
 function updateIron() {
   const ironcount = document.getElementById("iron");
   ironcount.textContent = Math.floor(iron);
+  updateIronPerSecond();
+}
+
+function ironPerSecond() {
+    return weaponItems.reduce(
+        (total, item) => total + item.owned * item.rate * weaponMult,
+        0
+    );
+}
+
+function updateIronPerSecond() {
+    const display = document.getElementById("iron-per-second");
+    display.textContent =  ironPerSecond().toFixed(1);
 }
 
 const anvil = document.getElementById("anvil");
 anvil.addEventListener("click", () => {
   iron += hitPower * hitMult;
   updateIron();
+  updateIronPerSecond();
 });
 
 const armorList = document.getElementById("armor-list");
@@ -75,6 +89,7 @@ setInterval(() => {
     iron += item.owned * item.rate * weaponMult;
   }
   updateIron();
+  updateIronPerSecond();
 }, 1000);
 
 const weaponList = document.getElementById("weapons-list");
